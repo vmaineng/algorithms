@@ -335,4 +335,30 @@ class Solution:
                     if paren != parens[last]:
                         return False
         return not stack
+
+    def logical_calc(array, op):
+    #receive a list of the booleans
+    #return  boolean back
+    #ex: 
+    
+    #take the first two 
+    #compare, then check against the 3rd one with the newest answer
+    
+    last_boolean = array[0]
+    
+    for i in range(1, len(array)):
+        if op == 'AND':
+            last_boolean = array[i] and last_boolean
+        elif op == 'OR':
+            last_boolean = array[i] or last_boolean
+        else:
+            last_boolean = array[i] ^ last_boolean
+    
+    return last_boolean
+            
+        
+    
+    
+    
+    
     
