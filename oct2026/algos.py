@@ -360,7 +360,31 @@ class Solution:
      return False if pts < 100 else "Well done! You have advanced to the qualifying stage. Win 2 out of your next 3 games to rank up."
         
     
-    
+    class Solution:
+    def decodeString(self, s: str) -> str:
+        #receive a string of char and list 
+        #return a string where 
+        #ex:
+
+        current_string = ''
+        stack = []
+        current_num = 0
+        
+        for item in s:
+            if item.isdigit():
+                current_num = current_num * 10 + int(item)
+            elif item == '[':
+                stack.append((current_string, current_num))
+                current_num = 0
+                current_string = ''
+            elif item == ']':
+                prev_string, repeat = stack.pop()
+                current_string = prev_string + current_string * repeat
+            else:
+                current_string += item
+        return current_string
+
+                
     
     
     
