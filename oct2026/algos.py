@@ -384,7 +384,31 @@ class Solution:
                 current_string += item
         return current_string
 
-                
+
+                # class ListNode:
+#     def __init__(self, val: int = 0, next: Optional['ListNode'] = None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        #receive the head of ll
+        #return boolean if cycle , true, else False
+        #ex: 
+
+        if not head:
+            return False
+        
+        slow = head
+        fast = head
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+            if slow == fast:
+                return True
+        return False
     
     
     
