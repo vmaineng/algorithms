@@ -409,6 +409,35 @@ class Solution:
             if slow == fast:
                 return True
         return False
-    
+
+    class Solution:
+    def decodeString(self, s: str) -> str:
+        #receive a string of numbers next to chars
+        #return a string where it's decoded
+        #ex: 
+
+        #if a number, add it to the stack as a number
+        #if it is a [, add to the stack
+        #if it is a ], pop off from stack
+
+        stack = []
+        current_string = ''
+        current_num = 0
+
+        for item in s:
+            if item.isdigit():
+                current_num = current_num * 10 + int(item)
+            elif item == '[':
+                stack.append((current_string, current_num))
+                current_string = ''
+                current_num = 0
+            elif item == ']':
+                prev, repeat = stack.pop()
+                current_string = prev + repeat * current_string
+
+            else:
+                current_string += item
+        return current_string
+                
     
     
