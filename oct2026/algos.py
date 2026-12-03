@@ -439,5 +439,35 @@ class Solution:
                 current_string += item
         return current_string
                 
-    
+    class Solution:
+    def longest_valid_parentheses(self, s: str) -> int:
+        #receive a list of parens closing and opening
+        #return length of longest paren seen
+        #ex: '(()' => 2
+        #.     i
+
+        #iterate through the s
+        #if it is an opening, add it to the stack
+        #if closing, check if previous item on stack is opening
+
+
+        stack = [-1]
+        count = 0
+
+        if not s:
+            return count
+
+        for i in range(len(s)):
+            if s[i] == '(':
+                stack.append(i)
+            else:
+                last = stack.pop()
+                if not stack:
+                    stack.append(i)
+                else:
+                    count = max(count, i - stack[-1])
+
+        return count
+                
+                
     
