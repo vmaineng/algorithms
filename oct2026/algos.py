@@ -469,5 +469,25 @@ class Solution:
 
         return count
                 
-                
+
+                class Solution:
+    def dailyTemperatures(self, temps: List[int]) -> List[int]:
+        # receive a list of temps
+        #return a list of ints that represents how much to wait for warmer days
+        #ex: [65, 70, 72] => [1,1,1]
+
+        #iterate through the temp
+        #check if the current num is > greater than current stack
+        #add in index
+        #
+
+        result = [0] * len(temps)
+        stack = []
+
+        for i in range(len(temps)):
+            while stack and temps[i] > temps[stack[-1]]:
+                idx = stack.pop()
+                result[idx] = i - idx
+            stack.append(i)
+        return result
     
