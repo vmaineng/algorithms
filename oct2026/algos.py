@@ -490,4 +490,35 @@ class Solution:
                 result[idx] = i - idx
             stack.append(i)
         return result
-    
+
+    # class ListNode:
+#     def __init__(self, val: int = 0, next: Optional['ListNode'] = None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        #receive the head of linked list
+        #return the nth node removed
+        #ex: 
+
+        #do a pass of count of how many nodes
+        #then iterate through again to the count
+        #then point it to the next next
+
+        count = 0
+        current = head
+
+        while current:
+            count +=1 
+            current = current.next
+
+        if n == count:
+            return head.next
+
+        current = head
+        for i in range(count - n - 1):
+            current = current.next
+        current.next = current.next.next
+        
+        return head
