@@ -522,3 +522,40 @@ class Solution:
         current.next = current.next.next
         
         return head
+
+    # class ListNode:
+#     def __init__(self, val: int = 0, next: Optional['ListNode'] = None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        #receive the head
+        #return the list where node is removed
+        #ex: 
+
+        #keep count
+        #then iterate up to the node before count
+        #move to the next node
+        #move it to the next next node
+
+        if not head:
+            return 0
+
+        count = 0
+        current = head
+        while current:
+            count += 1
+            current = current.next
+
+        if n == count:
+            return head.next
+
+        curr = head
+
+        for i in range(count - n - 1):
+            curr = curr.next
+        curr.next = curr.next.next
+    
+        return head
+
