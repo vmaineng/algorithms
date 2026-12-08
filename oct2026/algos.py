@@ -559,3 +559,53 @@ class Solution:
     
         return head
 
+# class ListNode:
+#     def __init__(self, val: int = 0, next: Optional['ListNode'] = None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def reorderList(self, head: Optional[ListNode]) -> None:
+        #receive a head of linked list
+        #return the head of linked list where it's reversed
+        #ex: 
+
+        #iterate through with fast and slow
+        #once fast reaches end
+        #break the connection, reverse second half
+        #then create a dummy node, add in from first list, then second list
+
+        if not head or not head.next:
+            return head
+
+        slow = head
+        fast = head
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        second = slow.next
+        slow.next = None
+
+        cur = second
+        prev = None
+
+        while cur:
+            next_node = cur.next
+            cur.next = prev
+            prev = cur
+            cur = next_node
+
+       
+        first = head
+        second = prev
+        while second:
+            first_next = first.next
+            second_next = second.next
+            first.next = second
+            second.next = first_next
+            first = first_next
+            second = second.next
+
+        return head
