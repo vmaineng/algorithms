@@ -609,3 +609,29 @@ class Solution:
             second = second.next
 
         return head
+
+    class Solution:
+    def minHarvestRate(self, apples: List[int], h: int) -> int:
+        #receive the list of apples and an hour, he has to complete
+        #return the min amt of hours needed to complete
+        #ex: 
+
+        left = 1
+        right = max(apples)
+        
+
+        while left < right:
+            mid = (left + right) // 2
+
+            total_hours = 0
+
+            for pile in apples:
+                total_hours += math.ceil(pile/mid)
+
+            if total_hours <= h:
+                right = mid
+            else:
+                left = mid + 1
+            
+
+        return left
