@@ -735,3 +735,21 @@ class Solution:
 
         
         return -1
+
+    class Solution:
+    def kthSmallest(self, matrix: List[List[int]], k: int) -> int:
+        #receive a list of m x n matrix
+        #return kth number
+        #ex: 
+
+        #iterate through all of matrix
+
+        result = []
+        count = 0
+
+        for row in range(len(matrix)):
+            for col in range(len(matrix)):
+                result.append(matrix[row][col])
+
+        return sorted(result)[k-1]
+
