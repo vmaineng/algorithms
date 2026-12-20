@@ -767,3 +767,16 @@ def main():
     get_coins()
     buy_health()
     print_status()
+
+def any_arrows(arrows):
+    #receive a list of objects of range and damaged
+    #return boolean if any good arrows left
+    #ex: 
+    
+    #iterate through the objects, check if damaged is == False
+    #return True
+    
+    for arrow in arrows:
+        if not arrow.get('damaged', False):
+            return True
+    return False
