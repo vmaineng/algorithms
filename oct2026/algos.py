@@ -780,3 +780,13 @@ def any_arrows(arrows):
         if not arrow.get('damaged', False):
             return True
     return False
+
+def has_unique_chars(string):
+    #receive a case of letters
+    #return boolean if unique chars
+    #ex: 
+    
+    #put them into a set and check if it is unique
+    
+    
+    return len(set(string)) == len(string)
