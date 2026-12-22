@@ -811,3 +811,24 @@ def evil(n):
             count += 1
     print(count)
     return "It's Odious!" if count % 2 != 0 else "It's Evil!"
+
+def digitize(n: int) -> list[int]:
+    #receive integer
+    #return a list of integer seeparated
+    #ex: 423=> [4,2,3]
+    
+    #create a list
+    #iterate through the integer in string
+    #convert them back into num, push into list
+    #andd add a ','
+    
+#     str_num = str(n)
+#     result = []
+#     for num in str_num:
+#         result.append(int(num)) 
+#     return result
+
+    return [int(num) for num in str(n)]
+    
+    
+    
