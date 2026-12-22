@@ -790,3 +790,24 @@ def has_unique_chars(string):
     
     
     return len(set(string)) == len(string)
+
+def evil(n):
+    #receive an integer
+    #return string
+    #ex: 
+    
+    #convert n to bin
+    #count the 1's in it
+    #based on 1's return specific string
+    
+    bin_num = bin(n)
+    print(bin_num)
+    
+    count = 0
+    
+    for num in bin_num:
+        print(num)
+        if num == '1':
+            count += 1
+    print(count)
+    return "It's Odious!" if count % 2 != 0 else "It's Evil!"
