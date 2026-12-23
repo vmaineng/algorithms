@@ -831,4 +831,22 @@ def digitize(n: int) -> list[int]:
     return [int(num) for num in str(n)]
     
     
-    
+    class Solution:
+    def kthLargest(self, nums: List[int], k: int) -> int:
+        #receive a list of integers
+        #return the k int
+        #ex:
+
+        #create a heap of nums, of max heap
+        #pop the top k
+        #return the integer
+
+        import heapq
+
+        heapq.heapify(nums)
+
+        for i in range(len(nums) - k):
+            heapq.heappop(nums)
+        returns num[0]
+
+        
