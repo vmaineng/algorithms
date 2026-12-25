@@ -879,6 +879,31 @@ class Solution:
                 heapq.heappop(heap)
         return heap[0]
 
+def fillable(stock, merch, n):
+    #receive a {}, '', int
+    #return boolean => True if we have it in stock, else False
+    #ex: stock = { 'socks': 3}, 'necklace' => False
+    #ex: stock = { 'socks': 3}, 'socks', 4  => False
+    #ex: stock = { 'socks': 3}, 'socks', 1  => True
+    
+    #iterate through stock
+    #find the key that matches merch
+    #check if n - key[value] > 0, return True, else return False
+    
+    for item in stock:
+        print(item)
+        if item == merch:
+            if stock[item] - n < 0 :
+                return False
+            else:
+                return True
+        else:
+            return False
+        
+    
+        
+            
+        
         
 
         
