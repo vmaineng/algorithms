@@ -906,6 +906,25 @@ def fillable(stock, merch, n):
 class Python():
     def __init__(self, name):
         self.name = name
+
+        def solve(strings : list[str]) -> list[int]:
+    #receive a list of strings
+    #return a list back of the correct amount of letters in the correct spot
+    #ex: ['abhk']=> [2]
+    
+    #check if 'a' starts first
+    #incrememnt the count
+    #then add in the count into the list of result
+    
+    result = []
+    
+    for item in strings:
+        count = 0
+        for idx, char in enumerate(item.lower()):
+            if ord(char) -97 == idx:
+                count += 1
+        result.append(count)
+    return result
         
             
         
