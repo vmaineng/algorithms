@@ -970,5 +970,28 @@ def solution(pairs):
                 heapq.heapreplace(result,num)
         return result[0]
         
+class Solution:
+    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
+        #receive origin points
+        #return top 3 closest to 0,0
+
+        #iterate through points
+        #square them
+        #add them to the heap
+        #if greater than top 
+
+        import heapq
+
+        heap = []
+
+        for i in range(len(points)):
+            x,y = points[i]
+            distance = x*x + y * y
+
+            if len(heap) < k:
+                heapq.heappush(heap, (-distance, i))
+            elif distance < -heap[0][0]:
+                heapq.heapreplace(heap, (-distance, i))
+        return [points[idx] for val, idx in heap]
 
         
