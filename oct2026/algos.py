@@ -933,6 +933,21 @@ class Python():
     #ex: [2,3,52,3] => 3 => 2
     
     return sample.count(element)
+
+def solution(pairs):
+    #receive an object of key-val pairs
+    #return a string of the key-val
+    
+    #iterate through the key
+    #take the key = val
+    
+    result = []
+    
+    for key, val in pairs.items():
+        result.append(f'{key} = {val}')
+        
+    return ','.join(result)
+        
         
         
 
