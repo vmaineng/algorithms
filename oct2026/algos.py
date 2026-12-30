@@ -948,7 +948,27 @@ def solution(pairs):
         
     return ','.join(result)
         
-        
+
+        class Solution:
+    def kthLargest(self, nums: List[int], k: int) -> int:
+        #receive a function that takes an array of unsorted int
+        #return kth largest int
+        #ex: 
+
+        #use a heap
+        #add in numbers from nums
+        #pop from heap until k
+
+        import heapq
+
+        result = []
+
+        for num in nums:
+            if len(result) < k:
+                heapq.heappush(result, num)
+            elif num > result[0]:
+                heapq.heapreplace(result,num)
+        return result[0]
         
 
         
