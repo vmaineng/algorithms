@@ -926,7 +926,13 @@ class Python():
         result.append(count)
     return result
         
-            
+
+            def number_of_occurrences(element, sample):
+    #receive a list of intergers
+    #return an int of how many times it pops up
+    #ex: [2,3,52,3] => 3 => 2
+    
+    return sample.count(element)
         
         
 
