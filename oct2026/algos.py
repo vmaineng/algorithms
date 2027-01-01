@@ -1054,4 +1054,24 @@ def sum_even_numbers(seq):
                 heapq.heappop(heap)
         return heap[0]
 
-        
+        class Solution:
+    def kClosest(self, nums: List[int], k: int, target: int) -> List[int]:
+        #receive a list of int, and a target
+        #return a list of k elements closest to target
+        #ex: [8,9]
+
+        #itereate through the int
+        #check the diff between target and int
+        #if diff is close to 0, pop off into result
+
+        import heapq
+
+        heap = []
+
+        for num in nums:
+            item = (-abs(num - target), num)
+            if len(heap) <k:
+                heapq.heappush(heap, item)
+            elif abs(num-target) < -heap[0][0]:
+                heapq.heapreplace(heap, item)
+        return sorted(num for _,num in heap)
