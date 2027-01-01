@@ -1021,4 +1021,14 @@ def movie(card, ticket, perc):
         cost_A = ticket * count
     return count
 
+
+def sum_even_numbers(seq): 
+    #receive a list of integers
+    #return an integer of the total of even nums
+    #ex: [3,2,1, 5, 6] => 2 + 6 = > 8 
+    
+    #iterate through list
+    #check if num is even by mod 2, if no reminders, even
+    
+    return sum([num for num in seq if num % 2 == 0])
         
