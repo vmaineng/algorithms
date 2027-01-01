@@ -994,4 +994,31 @@ class Solution:
                 heapq.heapreplace(heap, (-distance, i))
         return [points[idx] for val, idx in heap]
 
+    import math
+
+def movie(card, ticket, perc):
+    #receive an int, int, and a percent
+    #return the amount of times that B is cheap or close to A
+    #ex: 
+    
+    #while the cost of B > A, keep adding up 
+    
+    count = 0
+    
+    cost_A = 0
+    
+    cost_B = card
+    
+    current_ticket = ticket * perc
+    
+    while cost_A <= math.ceil(cost_B):
+        count += 1
+        
+        cost_B += current_ticket
+        
+        current_ticket *= perc
+        
+        cost_A = ticket * count
+    return count
+
         
