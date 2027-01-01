@@ -1031,4 +1031,27 @@ def sum_even_numbers(seq):
     #check if num is even by mod 2, if no reminders, even
     
     return sum([num for num in seq if num % 2 == 0])
+
+
+        class Solution:
+    def kthLargest(self, nums: List[int], k: int) -> int:
+        #receive a list of integer
+        #return top k element
+        #ex: 
+
+        #iterate through the list of integers
+        #place them in a heap
+        #while the heap is < k, pop off
+        #return top node from heap
+
+        import heapq
+
+        
+        heap = []
+        for num in nums:
+            heapq.heappush(heap, num)
+            if len(heap) > k:
+                heapq.heappop(heap)
+        return heap[0]
+
         
